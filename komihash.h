@@ -868,18 +868,10 @@ KOMIHASH_INLINE uint64_t komihash_inner( const uint8_t* Msg, size_t MsgLen,
 
 			if( MsgLen < 4 )
 			{
-				r1h ^= (uint64_t) Msg[ 0 ];
-				r1h ^= (uint64_t) 1 << ml8;
-
-				if( MsgLen != 1 )
-				{
-					r1h ^= (uint64_t) Msg[ 1 ] << 8;
-
-					if( MsgLen != 2 )
-					{
-						r1h ^= (uint64_t) Msg[ 2 ] << 16;
-					}
-				}
+				r1h ^= (uint64_t) Msg[ 0 ] |
+					(uint64_t) Msg[ MsgLen >> 1 ] << (( MsgLen & 2 ) << 2 ) |
+					(uint64_t) Msg[ MsgLen - 1 ] << (( MsgLen - 1 ) << 3 ) |
+					(uint64_t) 1 << ml8;
 			}
 			else
 			{
